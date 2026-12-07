@@ -2,7 +2,7 @@
 
 **Disciplina:** CSI412 – Engenharia de Software I (UFOP, 2026/2)
 **Professor:** Igor Muzetti Pereira
-**Integrantes:** Caio Leão e <nome do colega>
+**Integrantes:** Caio Leão e Ian Cláudio Carvalho
 
 ## Software analisado
 Notepad++ – projeto original: https://github.com/notepad-plus-plus/notepad-plus-plus
