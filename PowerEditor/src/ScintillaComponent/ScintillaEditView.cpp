@@ -3232,7 +3232,7 @@ void ScintillaEditView::performGlobalStyles()
 	}
 	setElementColour(SC_ELEMENT_CARET, caretColor);
 
-	COLORREF multiEditCaretColor = darkGrey;
+	COLORREF multiEditCaretColor = NppDarkMode::isEnabled() ? caretColor : darkGrey;
 	pStyle = stylers.findByName(L"Multi-edit carets color");
 
 	if (pStyle)
@@ -3294,8 +3294,8 @@ void ScintillaEditView::performGlobalStyles()
 	execute(SCI_SETMARGINTYPEN, _SC_MARGE_CHANGEHISTORY, SC_MARGIN_COLOUR);
 	execute(SCI_SETMARGINBACKN, _SC_MARGE_CHANGEHISTORY, changeHistoryMarginColor);
 
-	COLORREF changeModifiedfgColor = orange;
-	COLORREF changeModifiedbgColor = orange;
+	COLORREF changeModifiedfgColor = NppDarkMode::isEnabled() ? RGB(0xFF, 0xFF, 0xFF) : orange;
+	COLORREF changeModifiedbgColor = NppDarkMode::isEnabled() ? RGB(0x5A, 0x3E, 0x00) : orange;
 	pStyle = stylers.findByName(L"Change History modified");
 	if (pStyle)
 	{
@@ -3307,40 +3307,43 @@ void ScintillaEditView::performGlobalStyles()
 	execute(SCI_INDICSETFORE, INDICATOR_HISTORY_MODIFIED_INSERTION, changeModifiedfgColor);
 	execute(SCI_INDICSETFORE, INDICATOR_HISTORY_MODIFIED_DELETION, changeModifiedfgColor);
 
-	COLORREF changeRevertModifiedfgColor = yellowGreen;
-	COLORREF changeRevertModifiedbgColor = yellowGreen;
+	COLORREF changeRevertModifiedfgColor = NppDarkMode::isEnabled() ? RGB(0xFF, 0xFF, 0xFF) : yellowGreen;
+	COLORREF changeRevertModifiedbgColor = NppDarkMode::isEnabled() ? RGB(0x4A, 0x4A, 0x00) : yellowGreen;
 	pStyle = stylers.findByName(L"Change History revert modified");
 	if (pStyle)
 	{
 		changeRevertModifiedfgColor = pStyle->_fgColor;
 		changeRevertModifiedbgColor = pStyle->_bgColor;
 	}
+
 	execute(SCI_MARKERSETFORE, SC_MARKNUM_HISTORY_REVERTED_TO_MODIFIED, changeRevertModifiedfgColor);
 	execute(SCI_MARKERSETBACK, SC_MARKNUM_HISTORY_REVERTED_TO_MODIFIED, changeRevertModifiedbgColor);
 	execute(SCI_INDICSETFORE, INDICATOR_HISTORY_REVERTED_TO_MODIFIED_INSERTION, changeRevertModifiedfgColor);
 	execute(SCI_INDICSETFORE, INDICATOR_HISTORY_REVERTED_TO_MODIFIED_DELETION, changeRevertModifiedfgColor);	
 
-	COLORREF changeRevertOriginfgColor = darkCyan;
-	COLORREF changeRevertOriginbgColor = darkCyan;
+	COLORREF changeRevertOriginfgColor = NppDarkMode::isEnabled() ? RGB(0xFF, 0xFF, 0xFF) : darkCyan;
+	COLORREF changeRevertOriginbgColor = NppDarkMode::isEnabled() ? RGB(0x1B, 0x4B, 0x5A) : darkCyan;
 	pStyle = stylers.findByName(L"Change History revert origin");
 	if (pStyle)
 	{
 		changeRevertOriginfgColor = pStyle->_fgColor;
 		changeRevertOriginbgColor = pStyle->_bgColor;
 	}
+
 	execute(SCI_MARKERSETFORE, SC_MARKNUM_HISTORY_REVERTED_TO_ORIGIN, changeRevertOriginfgColor);
 	execute(SCI_MARKERSETBACK, SC_MARKNUM_HISTORY_REVERTED_TO_ORIGIN, changeRevertOriginbgColor);
 	execute(SCI_INDICSETFORE, INDICATOR_HISTORY_REVERTED_TO_ORIGIN_INSERTION, changeRevertOriginfgColor);
 	execute(SCI_INDICSETFORE, INDICATOR_HISTORY_REVERTED_TO_ORIGIN_DELETION, changeRevertOriginfgColor);
 
-	COLORREF changeSavedfgColor = midGreen;
-	COLORREF changeSavedbgColor = midGreen;
+	COLORREF changeSavedfgColor = NppDarkMode::isEnabled() ? RGB(0xFF, 0xFF, 0xFF) : midGreen;
+	COLORREF changeSavedbgColor = NppDarkMode::isEnabled() ? RGB(0x1E, 0x46, 0x20) : midGreen;
 	pStyle = stylers.findByName(L"Change History saved");
 	if (pStyle)
 	{
 		changeSavedfgColor = pStyle->_fgColor;
 		changeSavedbgColor = pStyle->_bgColor;
 	}
+
 	execute(SCI_MARKERSETFORE, SC_MARKNUM_HISTORY_SAVED, changeSavedfgColor);
 	execute(SCI_MARKERSETBACK, SC_MARKNUM_HISTORY_SAVED, changeSavedbgColor);
 	execute(SCI_INDICSETFORE, INDICATOR_HISTORY_SAVED_INSERTION, changeSavedfgColor);
