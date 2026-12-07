@@ -2,30 +2,28 @@
 
 ## 5.1 Proposta
 
-- **Problema:** Ao abrir o Notepad++ com o *Dark Mode* ativado, a janela principal exibe um "clarão branco" (*white flash*) antes de renderizar o tema escuro, causando desconforto visual imediato.
-- **Usuário afetado:** Desenvolvedores, analistas e usuários noturnos, especialmente pessoas com fotossensibilidade ou que trabalham em ambientes com baixa luminosidade.
+- **Problema:** O realce (*highlight*) aplicado às linhas ou seleções apresenta baixo contraste em relação à cor das letras (especialmente no *Dark Mode* / alternância de temas), fazendo com que o texto se confunda com o fundo e prejudique a legibilidade.
+- **Usuário afetado:** Desenvolvedores, analistas e usuários que passam longos períodos lendo ou editando código e arquivos de texto no editor.
 - **Evidência:**
-  - **Issue `#10601`** (`https://github.com/notepad-plus-plus/notepad-plus-plus/issues/10601`): relatos de usuários descrevendo dor de cabeça e fadiga visual ao abrir o editor no modo escuro.
-  - **Anexos na issue:** GIFs e o arquivo de vídeo `Npp-whiteflash_video.zip` demonstrando o clarão branco na inicialização.
-- **Solução proposta:** Interceptar a criação e a pintura inicial da janela nativa Win32 para definir o pincel de fundo (`hbrBackground`) em cor escura antes do carregamento completo do componente Scintilla, quando a preferência de *Dark Mode* estiver ativa.
-- **Benefício esperado:** Eliminar o choque luminoso na abertura do aplicativo, proporcionando conforto visual e consistência de interface.
-- **Prioridade:** Alta (impacta diretamente a usabilidade e o conforto físico do usuário).
+  - **Issue `#17098`** (`https://github.com/notepad-plus-plus/notepad-plus-plus/issues/17098`): demonstração em vídeo e relato visual mostrando a perda de legibilidade quando o realce se sobrepõe às letras.
+- **Solução proposta:** Ajustar a paleta de cores padrão do realce (cor de fundo da linha atual e destaque de seleção) nos arquivos de tema XML (`DarkModeDefault.xml` e `stylers.model.xml`) para garantir contraste adequado entre o texto (`fgColor`) e o fundo (`bgColor`), alinhado às diretrizes de contraste WCAG.
+- **Benefício esperado:** Melhorar imediatamente a nitidez da leitura sobre linhas realçadas e reduzir o esforço visual durante a edição.
+- **Prioridade:** Alta (impacta diretamente a leitura, tarefa central de um editor de texto e código).
 
 ## 5.2 MVP (Produto Mínimo Viável)
 
-- **O que será desenvolvido:** Uma Prova de Conceito (PoC) alterando a cor de fundo padrão da janela principal Win32 durante a inicialização, condicionada à flag de *Dark Mode* lida das configurações.
-- **Valor entregue:** Eliminação do clarão branco principal ao abrir o executável do Notepad++.
+- **O que será desenvolvido:** Ajuste nos valores hexadecimais de cor de fundo (`bgColor`) do realce de linha/seleção no tema afetado, garantindo contraste legível com a cor da fonte (`fgColor`).
+- **Valor entregue:** Eliminação da confusão visual entre o realce e as letras no tema padrão/escuro afetado.
 - **O que ficará fora do MVP:**
-  - Correção de flashes secundários em janelas de plugins de terceiros.
-  - Adaptação de caixas de diálogo legadas do Windows.
-  - Sincronização dinâmica com a paleta de cores personalizada do sistema operacional.
-- **Justificativa das escolhas:** Atuar apenas na janela principal resolve a maior parte do problema relatado com alteração mínima no código legado em C++, reduzindo riscos de regressão ou falhas na inicialização.
+  - Criação de um algoritmo dinâmico para recalcular contraste em todos os temas personalizados criados por terceiros.
+  - Reformulação da interface do *Style Configurator*.
+- **Justificativa das escolhas:** Alterar diretamente as definições de cor do tema XML resolve a causa raiz do problema de forma segura, sem risco de introduzir regressões na lógica central em C++.
 
 ## 5.3 Análise de Impacto
 
-- **Classes e arquivos:** `Notepad_plus_Window` (`PowerEditor/src/Notepad_plus_Window.cpp`) e `NppParameters` (`PowerEditor/src/NppParameters.cpp`).
-- **Pacotes e módulos:** Pacote `PowerEditor` (camada de UI Win32); sem alterações no motor `Scintilla`.
-- **Interfaces e APIs:** Janela principal da aplicação e chamadas da **Win32 API** responsáveis pela inicialização e pintura de fundo (`WNDCLASS`, `WM_CREATE` / `WM_ERASEBKGND`).
-- **Banco de dados:** Não se aplica (configurações persistidas em arquivos XML locais, como `config.xml`).
-- **Testes:** Validação visual abrindo o Notepad++ no *Dark Mode* (sem clarão branco) e no modo claro (garantindo que não ocorra "clarão preto").
-- **Documentação:** Comentários técnicos no código justificando a pintura antecipada e registro no histórico de alterações da intervenção.
+- **Arquivos e configurações:** Arquivos XML de temas e estilos (`PowerEditor/installer/themes/DarkModeDefault.xml` e `PowerEditor/src/stylers.model.xml`).
+- **Classes e módulos:** Leitura de estilos realizada por `NppParameters` (`PowerEditor/src/NppParameters.cpp`) e renderização pelo `ScintillaEditView` (`PowerEditor/src/ScintillaComponent/ScintillaEditView.cpp`).
+- **Interfaces e APIs:** Área de edição de texto (destaque da linha ativa e seleção) e configurações visuais no *Style Configurator*; sem alterações na Win32 API.
+- **Banco de dados:** Não se aplica (as configurações do Notepad++ são persistidas em arquivos XML locais).
+- **Testes:** Validação visual abrindo arquivos de diferentes linguagens (com *syntax highlighting* ativo) e verificando a legibilidade das letras sobre a linha realçada nos modos claro e escuro.
+- **Documentação:** Registro da alteração de cores no Pull Request e capturas de tela comparativas (antes e depois).
