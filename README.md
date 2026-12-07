@@ -1,4 +1,4 @@
-# Software archaeology – Notepad++ (modo escuro)
+# Engenharia de Software – Notepad++ (modo escuro)
 
 **Disciplina:** CSI412 – Engenharia de Software I (UFOP, 2026/2)
 **Professor:** Igor Muzetti Pereira
